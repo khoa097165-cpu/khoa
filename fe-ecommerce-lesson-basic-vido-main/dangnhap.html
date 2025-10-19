@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập - FE Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <main class="container py-5" style="max-width: 500px;">
+    <h2 class="mb-4 text-center">Đăng nhập</h2>
+
+    <form id="login-form" class="border p-4 rounded bg-light">
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" id="email" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Mật khẩu</label>
+        <input type="password" id="password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+      <p class="mt-3 text-center">
+        Chưa có tài khoản? <a href="dangki.html">Đăng ký</a>
+      </p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('login-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (!user) {
+        alert('Sai email hoặc mật khẩu!');
+        return;
+      }
+
+      localStorage.setItem('userSession', JSON.stringify({ name: user.name, email: user.email }));
+      alert(`Chào mừng ${user.name}!`);
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
