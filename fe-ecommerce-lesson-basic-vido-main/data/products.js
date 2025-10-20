@@ -55,6 +55,15 @@ export const PRODUCTS = [
     stock: 5,
     image: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTmDPMFDZo4KpTcHV3SQj2jX62SVS9C2rn2IrRvyAMKQg3G299vb_wJh52JcuEC4Tv--R8uMPMZy_spfyDgK3Ay6CB87vwMLNDF70im3sMuHWuR39-6f8e_bcs",
     description: "(Giá sản phẩm thay đổi tùy trọng lượng vàng và đá Chọn kích cỡ"
+  },
+    {
+    id: 8,
+    name: "Nén Vàng 24K 9999 ",
+    price: 13300000,
+    stock: 5,
+    image: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcROG9DgT9oLFyx3wINTxik9W5pqQcNDe_DhB5Faa9KR_NLZjyMW63LUp0-w1KZr42o8CIPP0atE2k6rmxmpJD5AFbBD1as0TtvgKzOD74kTrAVFF0VIu4XY1qg",
+    description: "(Giá sản phẩm thay đổi tùy trọng lượng vàng và đá Chọn kích cỡ"
   }
+  
 
 ];
