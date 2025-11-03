@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khoa Bút Shop – Trang chủ</title>
+  <link rel="icon" type="image/png" href="https://daynghekimhoan.vn/wp-content/uploads/2023/04/thiet-ke-logo-doanh-nghiep-kinh-doanh-vang-bac-da-quy-02.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header mb-3">
+    <nav class="navbar navbar-light navbar-expand-lg container">
+      <a class="navbar-brand brand-logo" href="index.html"><span class="brand-fe">Khoa Bút Shop</span><span class=""></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Sản phẩm</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a></li>
+          <li class="nav-item"><a class="nav-link" href="checkout.html">Thanh toán</a></li>
+          <li class="nav-item"><a class="nav-link" href="dangnhap.html">Đăng Nhập</a></li>
+          <li class="nav-item"><a class="nav-link" href="dangki.html">Đăng Ký</a></li>
+          
+          
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="py-3 text-center">
+      <h1 class="display-6 fw-bold">Chào mừng đến với Khoa Bút Shop</h1>
+    </section>
+
+    <section>
+      <div class="row g-2 mb-3">
+        <div class="col-12 col-md-8">
+          <input id="search" type="search" class="form-control" placeholder="Tìm sản phẩm..." />
+        </div>
+        <div class="col-12 col-md-4">
+          <select id="category" class="form-select">
+        <option value="all">Tất cả sản phẩm</option>
+        <option value="nhan">💍 Nhẫn vàng</option>
+        <option value="linhvat">🧧 Linh vật vàng</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="row g-3"></div>
+    </section>
+  </main>
+
+<footer class="site-footer mt-4">
+  <div class="container py-3 text-secondary bg-light ">
+    <p class="fw-bold">Nguyễn Anh Khoa</p>
+    <p>SDT: 92187128921</p>
+    <p>Email: khoa097165@gmail.com</p>
+  </div>
+</footer>
+
+    
+
+  <script type="module">
+    
+    import { initCartCount } from './js/cart.js';
+    import { loadProducts, getFilteredSorted } from './js/utils.js';
+    import { PRODUCTS } from './data/products.js';
+
+    const grid = document.getElementById('product-grid');
+    const search = document.getElementById('search');
+    const sort = document.getElementById('sort');
+  
+    function render(items){
+      grid.innerHTML = items.map(p => `
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <article class="card h-100 border-secondary">
+            <a class="ratio ratio-4x3" href="product.html?id=${encodeURIComponent(p.id)}">
+              <img src="${p.image}" alt="${p.name}" class="card-img-top object-fit-cover rounded-top">
+            </a>
+            <div class="card-body d-flex flex-column">
+              <h3 class="h6 flex-grow-1"><a class="link-dark text-decoration-none" href="product.html?id=${encodeURIComponent(p.id)}">${p.name}</a></h3>
+              <p class="fw-bold mb-2">${p.priceFmt}</p>
+              <button type="button" class="btn btn-primary w-100 add" data-id="${p.id}" ${p.stock<=0?'disabled':''}>Thêm vào giỏ</button>
+            </div>
+          </article>
+        </div>
+      `).join('');
+      grid.querySelectorAll('button.add').forEach(btn => {
+        btn.addEventListener('click', () => {
+          import('./js/cart.js').then(module => {
+            module.addToCart(btn.dataset.id, 1);
+            initCartCount();
+          });
+        });
+      });
+    }
+
+    const products = loadProducts(PRODUCTS);
+    render(products);
+
+    function update() {
+    const keyword = search.value.trim().toLowerCase();
+    const cat = category.value;
+
+    let filtered = products;
+
+    // Lọc theo danh mục
+    if (cat !== 'all') {
+      filtered = filtered.filter(p => p.category === cat);
+    }
+
+    // Lọc theo từ khóa tìm kiếm
+    if (keyword) {
+      filtered = filtered.filter(p => p.name.toLowerCase().includes(keyword));
+    }
+
+    render(filtered);
+  }
+
+  // Sự kiện tìm kiếm và chọn danh mục
+  search.addEventListener('input', update);
+  category.addEventListener('change', update);
+
+  // Cập nhật số năm & giỏ hàng
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  initCartCount();;
+
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  // Kiểm tra user đăng nhập
+  const navMain = document.querySelector('#navMain ul');
+  const session = JSON.parse(localStorage.getItem('userSession') || 'null');
+
+  if (session) {
+    navMain.innerHTML = `
+      <li class="nav-item"><a class="nav-link active" href="index.html">Sản phẩm</a></li>
+      <li class="nav-item"><a class="nav-link text-brand fw-bold" href="cart.html">Giỏ hàng (<span id="cart-count">0</span>)</a></li>
+      <li class="nav-item"><a class="nav-link text-brand fw-bold" href="checkout.html">Thanh toán</a></li>
+      <li class="nav-item"><span class="nav-link text-brand fw-bold">Xin chào, ${session.name}</span></li>
+      <li class="nav-item"><a class="nav-link text-brand fw-bold" href="#" id="logout">Đăng xuất</a></li>
+    `;
+
+    // Xử lý đăng xuất
+    document.getElementById('logout').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (confirm('Bạn có chắc muốn đăng xuất?')) {
+        localStorage.removeItem('userSession');
+        window.location.reload();
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
